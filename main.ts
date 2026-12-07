@@ -24,8 +24,11 @@ function fail(message: string): never {
 }
 
 // Self-check the line against the gate before writing anything.
-if (LINE.length < 1 || LINE.length > MAX_CHARS) {
-  fail(`line is ${LINE.length} characters, must be 1-${MAX_CHARS}`);
+// Count characters as Unicode code points, not UTF-16 code units,
+// so the 280-character gate matches what the scorer measures.
+const charCount = [...LINE].length;
+if (charCount < 1 || charCount > MAX_CHARS) {
+  fail(`line is ${charCount} characters, must be 1-${MAX_CHARS}`);
 }
 if (LINE.trim().length === 0) {
   fail("line is only white space");
